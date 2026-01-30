@@ -21,7 +21,6 @@ export default function SignupPage() {
 
     // --- LOGIC API ARCHITECTURE ---
     try {
-  // Langsung '/register' aja, karena baseURL-nya udah '/laravel-api'
   const response = await api.post('/register', {
     name,
     email,
@@ -33,7 +32,6 @@ export default function SignupPage() {
   router.push('/login');
 
 } catch (error: any) {
-  // Nah, sekarang di sini Axios bakal nangkep 422
   if (error.response && error.response.status === 422) {
     const messages = Object.values(error.response.data.errors).flat().join('\n');
     alert("Validasi Gagal:\n" + messages);

@@ -18,21 +18,15 @@ const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     try {
   const response = await api.post('/login', { email, password });
 
-  // CEGATAN UTAMA:
-  // Walaupun status 200, kita cek apakah ada TOKEN di dalem response.data?
   if (response.data.token) {
-      // KALAU ADA TOKEN: Baru boleh masuk
       alert("Login Successful!");
       localStorage.setItem('token', response.data.token); 
       router.push('/dashboard'); 
   } else {
-      // KALAU GAK ADA TOKEN: Berarti isi responsenya pasti "invalid credentials"
       alert("Login Gagal: " + (response.data.message || "Email atau Password salah!"));
-      // JANGAN router.push di sini, biar user tetep di halaman login
   }
 
 } catch (error: any) {
-  // Ini kalau Laravel beneran ngirim status 401/500
   alert("Login Gagal: Periksa kembali akun Anda.");
 }
   };

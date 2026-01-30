@@ -27,7 +27,7 @@ export default function DashboardPage() {
             let tasks = resTasks.data;
             let projects = resProjects.data;
 
-            // --- LOGIKA SINKRONISASI OTOMATIS (Dua Arah) ---
+            // --- LOGIKA SINKRONISASI OTOMATIS ---
             const updatedProjects = await Promise.all(projects.map(async (project: any) => {
                 const relatedTasks = tasks.filter((t: any) => t.project_id === project.id);
                 
